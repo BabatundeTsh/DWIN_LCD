@@ -68,6 +68,7 @@ GPIO	Panel buttons → LEDs / relays with PWM brightness
 RTC	Read/write the panel's hardware clock
 Dependencies	Only Arduino.h — no third-party libraries required
 Portability	Works on any board with a spare HardwareSerial
+
 3. Supported hardware
 Panels
 Family	Notes
