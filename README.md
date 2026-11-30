@@ -11,7 +11,7 @@
 [![Arduino](https://img.shields.io/badge/Arduino-MEGA%20%7C%20ESP32%20%7C%20STM32%20%7C%20RP2040-teal.svg)](https://www.arduino.cc)
 [![Examples](https://img.shields.io/badge/examples-27-brightgreen.svg)](#-examples)
 
-# DWIN_LCD
+</div>
 
 **A complete Arduino library for DWIN DGUS / T5L HMI displays.**
 
@@ -909,8 +909,6 @@ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
 CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-</div>
 
 
 
