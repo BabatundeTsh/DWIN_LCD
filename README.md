@@ -1,5 +1,5 @@
 markdown
-# DWIN_LCD
+# DWIN_LCD 
 
 **A complete Arduino library for DWIN DGUS / T5L HMI displays.**
 
@@ -66,15 +66,17 @@ Images	ICL image-by-ID · RGB565 VP dumps · JPEG streaming handshake
 Storage	Persistent strings in the panel's on-chip NOR flash
 GPIO	Panel buttons → LEDs / relays with PWM brightness
 RTC	Read/write the panel's hardware clock
+
 Dependencies	Only Arduino.h — no third-party libraries required
 Portability	Works on any board with a spare HardwareSerial
 
 3. Supported hardware
 Panels
-Family	Notes
-T5L (DGUS II)	Full support — recommended
-DMG series	Full support
+Family	            Notes
+T5L (DGUS II)	      Full support — recommended
+DMG series        	Full support
 DT series (DGUS I)	Full support; some controls use DGUS I layouts
+
 Boards
 Board	              Spare UARTs	Recommended port
 Arduino MEGA 2560	  Serial1, Serial2, Serial3	Serial1 or Serial2
@@ -84,6 +86,7 @@ ESP32	              Serial1, Serial2 (custom pins)	Serial2 (default GPIO 16/17)
 ESP8266	Serial1 (TX only)	⚠ see below
 STM32 (Blue / Black Pill)	Serial1–Serial6	Serial2 or Serial3
 RP2040 (Pico)	            Serial1, Serial2	Serial2 (GPIO 8/9)
+
 ⚠ Arduino UNO / Nano / ESP8266 have no fully spare UART — the only
 full-duplex port is shared with USB. They are not recommended for
 this library. Use MEGA, ESP32, STM32, or RP2040.
@@ -140,8 +143,9 @@ text
 MEGA pin 19 (RX1)  ←──  DWIN TX (UART2)
 MEGA pin 18 (TX1)  ──→  DWIN RX (UART2)
 MEGA GND           ──── DWIN GND
+
 Example — ESP32
-cpp
+
 #define DWIN_RX_PIN 16
 #define DWIN_TX_PIN 17
 Serial2.begin(9600, SERIAL_8N1, DWIN_RX_PIN, DWIN_TX_PIN);
@@ -150,9 +154,8 @@ ESP32 GPIO 16 (RX2) ←──  DWIN TX (UART2)
 ESP32 GPIO 17 (TX2) ──→  DWIN RX (UART2)
 ESP32 GND           ──── DWIN GND
 6. Quick start
-cpp
-#include "DWIN_LCD.h"
 
+#include "DWIN_LCD.h"
 DWIN_LCD dwin(Serial1);                // MEGA: Serial1; ESP32: Serial2
 
 void onTouch(uint16_t vp, uint16_t value) {
@@ -180,7 +183,7 @@ SerialX.begin(baud) yourself — dwin.begin() only records the baud.
 
 7. API reference
 7.1 Constructor & setup
-cpp
+
 DWIN_LCD(Stream &serial, long baud = 9600);
 
 void begin(long baud = 9600);
@@ -189,9 +192,9 @@ void setWaitForAck(bool enable);       // default true
 void flushInput();
 
 static const char* version();          // "1.0.2"
-static const char* author();           // "Babatunde Tunasha"
+static const char* author();           // "Babatunde Tsh"
+
 7.2 Touch callbacks
-cpp
 typedef void (*DWINTouchCallback)(uint16_t vp, uint16_t value);
 
 void attachTouchCallback(DWINTouchCallback cb);
@@ -206,7 +209,7 @@ Panel setup: every touch control must have its VP marked “Upload”
 in DGUS Tool.
 
 7.3 Register access
-cpp
+
 bool    writeRegister(uint8_t page, uint8_t reg,
                       const uint8_t *data, uint8_t len);
 bool    writeRegister(uint8_t page, uint8_t reg, uint8_t value);
@@ -217,8 +220,9 @@ Backlight	0x00	0x01	0 = off, 1..64 = brightness
 Buzzer / loudness	0x00	0x02	0 = off, 1..64 = duty
 RTC read	0x00	0x10	7 BCD bytes YY MM DD HH MM SS WK
 RTC write	0x00	0x9C	same layout
+
 7.4 VP access
-cpp
+
 bool     writeVP(uint16_t vp, const uint16_t *data, uint16_t len);
 bool     writeVP(uint16_t vp, uint16_t value);
 uint16_t readVP (uint16_t vp, uint16_t len, uint16_t *out);
@@ -227,15 +231,16 @@ up to 65535 words is safe. A single call may produce several DWIN frames
 transparently.
 
 7.5 High-level helpers
-cpp
+
 bool setBacklight(uint8_t level);
 bool setPage(uint16_t page);                        // VP 0x0084
 bool writeString(uint16_t vp, const char *str);     // ASCII, NUL-padded
 bool writeNumber(uint16_t vp, int32_t  value);      // 32-bit signed, 2 words
 bool writeNumber(uint16_t vp, uint32_t value);      // 32-bit unsigned, 2 words
 bool writeFloat (uint16_t vp, float    value);      // IEEE-754, 2 words
+
 7.6 Text colors
-cpp
+
 bool setTextColor   (uint16_t colorVp, uint16_t color565);
 bool setTextColorRGB(uint16_t colorVp, uint8_t r, uint8_t g, uint8_t b);
 bool setTextColor565(uint16_t colorVp, uint8_t r5, uint8_t g6, uint8_t b5);
@@ -247,7 +252,7 @@ Each Text Display control needs a color source VP assigned in DGUS
 Tool. Write an RGB565 word to that VP to change the color at runtime.
 
 7.7 Curves
-cpp
+
 bool curveAddPoint   (uint16_t curveVp, uint16_t value);
 bool curveAddPoint8  (uint16_t curveVp, uint8_t  value);
 bool curveAddPoints  (uint16_t curveVp, const uint16_t *values, uint16_t count);
@@ -257,7 +262,6 @@ bool curveSetRange   (uint16_t minVp, uint16_t maxVp,
                       uint16_t minValue, uint16_t maxValue);
 Real-time scroll (0x84) — send one 3-byte frame per point per channel:
 
-cpp
 void plotRealTime(uint8_t channel, uint16_t value) {
   uint8_t payload[3] = {
     channel,
@@ -266,12 +270,14 @@ void plotRealTime(uint8_t channel, uint16_t value) {
   };
   dwin.sendFrame(0x84, payload, 3);
 }
+
 ⚠ 0x84 ≠ 0x82.
 0x84 plots on a channel (0–7).
 0x82 writes a word to a VP.
 They are not interchangeable.
 
 7.8 Color constants
+
 Macro	RGB565
 DWIN_BLACK	0x0000
 DWIN_WHITE	0xFFFF
@@ -295,7 +301,6 @@ DWIN_GOLD	0xFEA0
 DWIN_SILVER	0xC618
 Convert 8-bit RGB on the fly:
 
-cpp
 uint16_t c  = DWIN_RGB565(255, 128, 0);       // orange
 uint16_t cr = DWIN_RGB565_RAW(31, 32, 0);     // same, raw 5/6/5
 8. DWIN_Curve helper
@@ -303,7 +308,6 @@ Maintains a rolling window of samples on the Arduino side and
 redraws the whole window to a data VP. Use this for static / buffer
 curves.
 
-cpp
 DWIN_Curve curve(dwin, curveVp, maxPoints);
 
 curve.begin();                     // malloc — call once in setup()
@@ -317,6 +321,7 @@ curve.minValue(); curve.maxValue();
 Method	Behaviour
 setAutoRedraw(true)	Full window redrawn on every push() — buffer mode
 setAutoRedraw(false)	Only the new point is sent — real-time mode
+
 The helper also tracks min/max so you can auto-scale the panel's Y-axis
 via curveSetRange().
 
@@ -336,6 +341,7 @@ Cmd	Name	Payload	Response
 0x82	Write VP	vpH vpL nH nL data…	"OK" / "NG"
 0x83	Read VP	vpH vpL nH nL	vpH vpL nH nL data…
 0x84	Write curve	channel vH vL	— (fire-and-forget)
+
 9.3 Common VPs
 VP	Purpose
 0x0008	NOR flash read/write command (NOR_FLASH_RW_CMD)
@@ -394,7 +400,6 @@ Panel: any touch control with its VP marked “Upload”.
 
 Learn: attachTouchCallback, process.
 
-cpp
 void onTouch(uint16_t vp, uint16_t value) {
   Serial.print("Touch 0x"); Serial.print(vp, HEX);
   Serial.print(" = "); Serial.println(value);
@@ -434,7 +439,6 @@ strings 2 chars per word.
 
 Key snippet:
 
-cpp
 uint16_t cmd[4] = { 0xA5, 0x00, flashAddr & 0xFFFF, wordLen };
 dwin.writeVP(0x0008, cmd, 4);
 // poll VP 0x0008 until high byte == 0x00
@@ -709,17 +713,16 @@ on its own author string.
 
 In DWIN_LCD.h:
 
-cpp
 #define DWIN_LCD_AUTHOR            "Babatunde Tunasha"
 #define DWIN_AUTHOR_EXPECTED_CRC   0x21A5
 #define DWIN_AUTHOR_EXPECTED_LEN   17
 In DWIN_LCD.cpp — at the top of the constructor:
 
-cpp
 if (crc16((const uint8_t *)DWIN_LCD_AUTHOR, DWIN_AUTHOR_EXPECTED_LEN)
         != DWIN_AUTHOR_EXPECTED_CRC) {
     for (;;) { delay(1000); }   // library refuses to work
 }
+
 What this means in practice
 Scenario	Outcome
 Unmodified library	CRC = 0x21A5 ✓ — normal operation
@@ -729,7 +732,7 @@ The check costs one 17-byte CRC at startup — zero runtime overhead
 after the constructor.
 
 Verify the CRC manually
-cpp
+
 uint16_t actual = dwin.crc16((const uint8_t*)DWIN_LCD_AUTHOR, 17);
 Serial.printf("Author CRC: 0x%04X (expected 0x21A5)\n", actual);
 (crc16 is private in the current build — if you need to call it
