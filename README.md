@@ -16,10 +16,6 @@ NOR-flash storage, GPIO control, and JPEG/RGB565 image streaming — plus
 | **Boards** | MEGA · ESP32 · ESP8266 · STM32 · RP2040 (any board with a spare hardware UART) |
 | **Panels** | DWIN DMG · T5L (DGUS II) · DT (DGUS I) |
 
-> **Author protection.** The library computes a CRC-16/CCITT of the author
-> string at startup and refuses to operate if it has been changed. Expected
-> CRC = **`0x21A5`** for `"Babatunde Tunasha"`. See [§11](#11-author-protection).
-
 ---
 
 ## Contents
