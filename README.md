@@ -30,7 +30,7 @@ NOR-flash storage, GPIO control, and JPEG/RGB565 image streaming — plus
 
 > **Author protection.** The library computes a CRC-16/CCITT of the author
 > string at startup and refuses to operate if it has been changed. Expected
-> CRC = **`0x21A5`** for `"Babatunde Tsh"`. See [§11](#11-author-protection).
+> CRC = **`0x21A5`** for `"Babatunde Tsh"`.
 
 ---
 
