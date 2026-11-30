@@ -84,6 +84,7 @@ GPIO	Panel buttons → LEDs / relays with PWM brightness
 RTC	Read/write the panel's hardware clock
 Dependencies	Only Arduino.h — no third-party libraries required
 Portability	Works on any board with a spare HardwareSerial
+
 3. Supported hardware
 Panels
 Family	Notes
@@ -117,7 +118,6 @@ Arduino IDE — Library Manager
 Sketch → Include Library → Manage Libraries…
 
 Search DWIN_LCD
-
 Click Install
 
 Manual
@@ -155,6 +155,7 @@ text
 MEGA pin 19 (RX1)  ←──  DWIN TX (UART2)
 MEGA pin 18 (TX1)  ──→  DWIN RX (UART2)
 MEGA GND           ──── DWIN GND
+
 Example — ESP32
 cpp
 #define DWIN_RX_PIN 16
@@ -164,6 +165,7 @@ text
 ESP32 GPIO 16 (RX2) ←──  DWIN TX (UART2)
 ESP32 GPIO 17 (TX2) ──→  DWIN RX (UART2)
 ESP32 GND           ──── DWIN GND
+
 6. Quick start
 cpp
 #include "DWIN_LCD.h"
@@ -205,6 +207,7 @@ void flushInput();
 
 static const char* version();          // "1.0.2"
 static const char* author();           // "Babatunde Tunasha"
+
 7.2 Touch callbacks
 cpp
 typedef void (*DWINTouchCallback)(uint16_t vp, uint16_t value);
@@ -232,6 +235,7 @@ Backlight	0x00	0x01	0 = off, 1..64 = brightness
 Buzzer / loudness	0x00	0x02	0 = off, 1..64 = duty
 RTC read	0x00	0x10	7 BCD bytes YY MM DD HH MM SS WK
 RTC write	0x00	0x9C	same layout
+
 7.4 VP access
 cpp
 bool     writeVP(uint16_t vp, const uint16_t *data, uint16_t len);
@@ -249,6 +253,7 @@ bool writeString(uint16_t vp, const char *str);     // ASCII, NUL-padded
 bool writeNumber(uint16_t vp, int32_t  value);      // 32-bit signed, 2 words
 bool writeNumber(uint16_t vp, uint32_t value);      // 32-bit unsigned, 2 words
 bool writeFloat (uint16_t vp, float    value);      // IEEE-754, 2 words
+
 7.6 Text colors
 cpp
 bool setTextColor   (uint16_t colorVp, uint16_t color565);
@@ -351,6 +356,7 @@ Cmd	Name	Payload	Response
 0x82	Write VP	vpH vpL nH nL data…	"OK" / "NG"
 0x83	Read VP	vpH vpL nH nL	vpH vpL nH nL data…
 0x84	Write curve	channel vH vL	— (fire-and-forget)
+
 9.3 Common VPs
 VP	Purpose
 0x0008	NOR flash read/write command (NOR_FLASH_RW_CMD)
@@ -358,6 +364,7 @@ VP	Purpose
 0x0016	Default touch report (if not using callback)
 0x0080	System reset
 0x00E0	Current page (read back)
+
 9.4 Touch auto-upload
 When a touch control's VP is marked “Upload”, the panel pushes:
 
@@ -688,6 +695,7 @@ SDcardStreamImage, StreamRawImageToPanel, StreamVideoFromSD	SD, SPI (bundled wit
 StreamFromServerESP32, StreamVideoFromPHPServer	WiFi, HTTPClient (ESP32)
 StreamFromServerTinyGSM	TinyGSM
 StreamCameraToDwinLcd	esp32-camera
+
 10.7 Complete example list
 text
 examples/
@@ -718,6 +726,7 @@ examples/
 ├── MultiCurveRealTime/
 ├── MultiCurveMixed/
 └── MultiCurveDashboard/
+
 11. Author protection
 Starting with v1.0.2, the library performs a runtime integrity check
 on its own author string.
@@ -735,6 +744,7 @@ if (crc16((const uint8_t *)DWIN_LCD_AUTHOR, DWIN_AUTHOR_EXPECTED_LEN)
         != DWIN_AUTHOR_EXPECTED_CRC) {
     for (;;) { delay(1000); }   // library refuses to work
 }
+
 What this means in practice
 Scenario	Outcome
 Unmodified library	CRC = 0x21A5 ✓ — normal operation
