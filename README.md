@@ -70,7 +70,7 @@ dwin.writeVP(0x4000, 512);                      // number / curve
 Every method is non-blocking by default — the RX parser and touch
 callbacks cooperate with your loop() so the sketch stays responsive.
 
-2. Features
+##2. Features
 Category	Capability
 Protocol	Commands 0x80, 0x81, 0x82, 0x83, 0x84 (curve channel)
 Framing	5A A5 <len> <cmd> <payload…> with optional CRC16-CCITT
