@@ -1,4 +1,4 @@
-markdown
+
 # DWIN_LCD 
 
 **A complete Arduino library for DWIN DGUS / T5L HMI displays.**
