@@ -98,14 +98,14 @@ Cross TX / RX and share GND.
 Most T5L panels use 3.3 V logic — use a level shifter if your board is 5 V.
 
 Choosing a hardware serial port
-Board	Available UARTs	Suggested port for DWIN
-Arduino MEGA 2560	Serial (USB) · Serial1 · Serial2 · Serial3	Serial1 or Serial2
-Arduino Due	SerialUSB · Serial1 · Serial2 · Serial3	Serial1
-Arduino Zero / MKR	SerialUSB · Serial1	Serial1
-ESP32	Serial (USB) · Serial1 (custom pins) · Serial2 (custom pins)	Serial2 (e.g. GPIO 16/17)
-ESP8266 (NodeMCU / Wemos)	Serial (USB) · Serial1 (TX only)	Use a board with a second full UART, or run at 115200 on Serial with debug off
-STM32 (Blue / Black Pill)	Serial (USB) · Serial1–Serial6	Serial2 or Serial3
-RP2040 (Pico)	Serial (USB) · Serial1 · Serial2	Serial2 (e.g. GPIO 8/9)
+Board	                     Available UARTs	        Suggested port for DWIN
+Arduino MEGA 2560	         Serial (USB) ·            Serial1 · Serial2 · Serial3	Serial1 or Serial2
+Arduino Due	               SerialUSB ·               Serial1 · Serial2 · Serial3	Serial1
+Arduino Zero / MKR	      SerialUSB ·               Serial1	Serial1
+ESP32	Serial (USB) ·       Serial1 (custom pins) ·   Serial2 (custom pins)	Serial2 (e.g. GPIO 16/17)
+ESP8266 (NodeMCU / Wemos)	Serial (USB) ·            Serial1 (TX only)	Use a board with a second full UART, or run at 115200 on Serial with debug off
+STM32 (Blue / Black Pill) 	Serial (USB) ·            Serial1–Serial6	Serial2 or Serial3
+RP2040 (Pico)	            Serial (USB) ·            Serial1 · Serial2	Serial2 (e.g. GPIO 8/9)
 Arduino UNO / Nano: these boards have no spare hardware UART.
 They are not recommended for this library because only one
 full-duplex UART exists (shared with USB). Use a MEGA, ESP32, STM32,
@@ -114,7 +114,7 @@ or RP2040 instead.
 Recommended baud rates
 Use case	Baud
 Text · touch · icons · RTC · flash · LEDs	9600
-Curves — real-time	115200
+Curves — real-time	   115200
 Curves — static redraw	115200 – 921600
 JPEG images · SD video	≥115200 (921600 on T5L)
 MJPEG · camera stream	921600
