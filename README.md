@@ -5,7 +5,7 @@
 
 `DWIN_LCD` implements the full native DWIN serial protocol with a clean,
 non-blocking API. It provides text, colors, curves, touch events, RTC,
-NOR-flash storage, GPIO control, and JPEG/RGB565 image streaming — plus
+NOR-flash storage, GPIO control, and JPEG/RGB565 image streaming - plus
 **27 ready-to-run example sketches** covering every common HMI scenario.
 
 | | |
@@ -42,7 +42,7 @@ NOR-flash storage, GPIO control, and JPEG/RGB565 image streaming — plus
 DWIN panels are smart displays that talk to a host MCU over UART using
 a compact binary protocol (`0x80`–`0x84`). The panel owns the graphics
 (fonts, icons, curve controls, JPEG decoders) and the MCU only sends
-**variable-pointer writes** — a single 16-bit word can update a text
+**variable-pointer writes** - a single 16-bit word can update a text
 field, change a color, plot a curve point, or switch a page.
 
 `DWIN_LCD` wraps that protocol behind a familiar Arduino API:
