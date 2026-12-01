@@ -874,7 +874,6 @@ Panel didn't reply "OK" within 200 ms. Try dwin.setWaitForAck(false).
 ```
 ## 13. License
 MIT License
-
 Copyright © 2026 Babatunde Tsh
 
 Permission is hereby granted, free of charge, to any person obtaining a
