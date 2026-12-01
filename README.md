@@ -90,7 +90,6 @@ T5L (DGUS II)	Full support — recommended
 DMG series	Full support
 DT series (DGUS I)	Full support; some controls use DGUS I layouts
 
-[Boards]
 | Board | Spare UARTs | Recommended port |
 |---|---|---|
 | Arduino MEGA 2560 | Serial1, Serial2, Serial3 | Serial1 or Serial2 |
