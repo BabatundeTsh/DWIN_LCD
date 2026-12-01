@@ -201,7 +201,7 @@ SerialX.begin(baud) yourself — dwin.begin() only records the baud.
 ```
 ## 7. API reference
 ```
-7.1 Constructor & setup
+## 🔵 7.1 Constructor & setup
 cpp
 DWIN_LCD(Stream &serial, long baud = 9600);
 
@@ -213,7 +213,7 @@ void flushInput();
 static const char* version();          // "1.0.2"
 static const char* author();           // "Babatunde Tunasha"
 
-7.2 Touch callbacks
+## 🔵7.2 Touch callbacks
 cpp
 typedef void (*DWINTouchCallback)(uint16_t vp, uint16_t value);
 
@@ -228,7 +228,7 @@ correctly.
 Panel setup: every touch control must have its VP marked “Upload”
 in DGUS Tool.
 
-7.3 Register access
+## 🔵7.3 Register access
 cpp
 bool    writeRegister(uint8_t page, uint8_t reg,
                       const uint8_t *data, uint8_t len);
@@ -241,7 +241,7 @@ Buzzer / loudness	0x00	0x02	0 = off, 1..64 = duty
 RTC read	0x00	0x10	7 BCD bytes YY MM DD HH MM SS WK
 RTC write	0x00	0x9C	same layout
 
-7.4 VP access
+## 🔵7.4 VP access
 cpp
 bool     writeVP(uint16_t vp, const uint16_t *data, uint16_t len);
 bool     writeVP(uint16_t vp, uint16_t value);
@@ -250,7 +250,7 @@ writeVP() chunks internally into frames of ≤120 words, so any length
 up to 65535 words is safe. A single call may produce several DWIN frames
 transparently.
 
-7.5 High-level helpers
+## 🔵7.5 High-level helpers
 cpp
 bool setBacklight(uint8_t level);
 bool setPage(uint16_t page);                        // VP 0x0084
@@ -259,7 +259,7 @@ bool writeNumber(uint16_t vp, int32_t  value);      // 32-bit signed, 2 words
 bool writeNumber(uint16_t vp, uint32_t value);      // 32-bit unsigned, 2 words
 bool writeFloat (uint16_t vp, float    value);      // IEEE-754, 2 words
 
-7.6 Text colors
+## 🔵7.6 Text colors
 cpp
 bool setTextColor   (uint16_t colorVp, uint16_t color565);
 bool setTextColorRGB(uint16_t colorVp, uint8_t r, uint8_t g, uint8_t b);
@@ -271,7 +271,7 @@ void fadeTextColor  (uint16_t colorVp, uint16_t from, uint16_t to,
 Each Text Display control needs a color source VP assigned in DGUS
 Tool. Write an RGB565 word to that VP to change the color at runtime.
 
-7.7 Curves
+## 🔵7.7 Curves
 cpp
 bool curveAddPoint   (uint16_t curveVp, uint16_t value);
 bool curveAddPoint8  (uint16_t curveVp, uint8_t  value);
@@ -297,7 +297,7 @@ void plotRealTime(uint8_t channel, uint16_t value) {
 0x82 writes a word to a VP.
 They are not interchangeable.
 
-7.8 Color constants
+## 🔵7.8 Color constants
 Macro	RGB565
 DWIN_BLACK	0x0000
 DWIN_WHITE	0xFFFF
@@ -350,7 +350,7 @@ via curveSetRange().
 ```
 ## 9. Protocol reference
 ```
-9.1 Frame layout
+## 🔵9.1 Frame layout
 text
 ┌────┬────┬──────┬─────┬────────────┬───────┐
 │5Ah │A5h │ Byte │ Cmd │   Payload  │ CRC16 │
@@ -358,7 +358,7 @@ text
 └────┴────┴──────┴─────┴────────────┴───────┘
               │
               └── = 1 (cmd) + payload [+2 if CRC]
-9.2 Commands
+## 🔵9.2 Commands
 Cmd	Name	Payload	Response
 0x80	Write register	page reg data…	"OK" / "NG"
 0x81	Read register	page reg N	page reg N data…
@@ -366,7 +366,7 @@ Cmd	Name	Payload	Response
 0x83	Read VP	vpH vpL nH nL	vpH vpL nH nL data…
 0x84	Write curve	channel vH vL	— (fire-and-forget)
 
-9.3 Common VPs
+## 🔵9.3 Common VPs
 VP	Purpose
 0x0008	NOR flash read/write command (NOR_FLASH_RW_CMD)
 0x0084 / 0x0085	Page / pre-loaded image switch (0x5A01, ID)
@@ -374,7 +374,7 @@ VP	Purpose
 0x0080	System reset
 0x00E0	Current page (read back)
 
-9.4 Touch auto-upload
+## 🔵9.4 Touch auto-upload
 When a touch control's VP is marked “Upload”, the panel pushes:
 
 text
@@ -385,7 +385,7 @@ dispatchFrame() also accepts the standard read-response form
 (5A A5 08 83 <VP> <N=00 02> <VAL>), so DGUS I and T5L variants both
 work without configuration changes.
 
-9.5 NOR flash interface (VP 0x0008)
+## 🔵9.5 NOR flash interface (VP 0x0008)
 Passed as a 4-word command:
 
 text
@@ -407,7 +407,7 @@ A setup() initialises the panel and any hardware.
 
 A loop() that calls dwin.process() every iteration.
 
-10.1 Basic I/O & UI
+## 🔵10.1 Basic I/O & UI
 SendText
 Writes an ASCII string, a 32-bit integer, and a float to three separate
 text VPs, and demonstrates colored text (writeStringColored). A rolling
@@ -498,7 +498,7 @@ known VP (DESC_PTR); the stop frame lives at DESC_PTR + 0x06.
 
 Learn: animation control VP (play/stop) and stop-frame selection.
 
-10.2 Text input
+## 🔵10.2 Text input
 TextInput
 Reads a string typed on the panel's on-screen keyboard when the user
 taps a Text Input control.
@@ -530,7 +530,7 @@ Wiring: scanner TX → Arduino RX (9600 8N1).
 Learn: combining an external serial device with the DWIN UART on the
 same MCU.
 
-10.3 System
+## 🔵10.3 System
 SetReadRTC
 Writes a timestamp to the panel's hardware RTC and reads it back,
 printing the decoded result.
@@ -548,7 +548,7 @@ Panel: buzzer enabled (some panels require a hardware solder-jumper).
 
 Learn: the buzzer register (page 0x00, reg 0x02).
 
-10.4 Curves
+## 🔵10.4 Curves
 SingleCurvePlotTimeBase
 One curve with a runtime-adjustable time base (5 ms – 1000 ms) via
 two panel touch buttons. Both static and real-time modes are supported
@@ -614,7 +614,7 @@ Y-min / Y-max VPs for auto-scaling (0x5200, 0x5210, …).
 Learn: a complete dashboard pattern — curves, live text, adaptive
 colors, axis scaling — all in one sketch.
 
-10.5 Images & video
+## 🔵10.5 Images & video
 ShowImageById
 Displays a pre-loaded ICL image by ID.
 
@@ -700,14 +700,14 @@ Hardware: ESP32-CAM (AI-Thinker), DWIN panel.
 Learn: esp32-camera integration, frame timing, JPEG handshake at
 921600 baud.
 
-10.6 Extra libraries by example
+## 🔵10.6 Extra libraries by example
 Example	Additional library
 SDcardStreamImage, StreamRawImageToPanel, StreamVideoFromSD	SD, SPI (bundled with IDE)
 StreamFromServerESP32, StreamVideoFromPHPServer	WiFi, HTTPClient (ESP32)
 StreamFromServerTinyGSM	TinyGSM
 StreamCameraToDwinLcd	esp32-camera
 
-10.7 Complete example list
+## 🔵10.7 Complete example list
 text
 examples/
 ├── SendText/
