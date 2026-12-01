@@ -1,6 +1,8 @@
 
 <div align="center">
+  
 # DWIN_LCD
+
 **Arduino library for DWIN DGUS / T5L HMI displays**
 [![Version](https://img.shields.io/badge/version-1.0.2-blue.svg)](https://github.com/your-username/DWIN_LCD)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
