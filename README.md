@@ -291,7 +291,7 @@ void plotRealTime(uint8_t channel, uint16_t value) {
   };
   dwin.sendFrame(0x84, payload, 3);
 }
-
+ 
 ⚠ 0x84 ≠ 0x82.
 0x84 plots on a channel (0–7).
 0x82 writes a word to a VP.
