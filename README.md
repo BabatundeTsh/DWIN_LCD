@@ -67,21 +67,20 @@ callbacks cooperate with your loop() so the sketch stays responsive.
 ```
 2. Features
 ```
-Category	  Capability
-Protocol	  Commands 0x80, 0x81, 0x82, 0x83, 0x84 (curve channel)
-Framing	  5A A5 <len> <cmd> <payload…> with optional CRC16-CCITT
-I/O	  Text, numbers, floats, RGB565 colors, fade transitions
-Touch	  Callback-based — fires on every auto-uploaded VP write
-Curves	  Single & multi-channel · static (buffer) & real-time (0x84)
-Time base	  Runtime-adjustable via on-panel buttons
-Images	  ICL image-by-ID · RGB565 VP dumps · JPEG streaming handshake
-              Storage Persistent strings in the panel's on-chip NOR flash
-
-GPIO	  Panel buttons → LEDs / relays with PWM brightness
-RTC	  Read/write the panel's hardware clock
-
-Dependencies Only Arduino.h — no third-party libraries required
-Portability	Works on any board with a spare HardwareSerial
+| Category | Capability |
+|---|---|
+| **Protocol** | Commands `0x80`, `0x81`, `0x82`, `0x83`, `0x84` (curve channel) |
+| **Framing** | `5A A5 <len> <cmd> <payload…>` with optional CRC16-CCITT |
+| **I/O** | Text, numbers, floats, RGB565 colors, fade transitions |
+| **Touch** | Callback-based — fires on every auto-uploaded VP write |
+| **Curves** | Single & multi-channel · static (buffer) & real-time (`0x84`) |
+| **Time base** | Runtime-adjustable via on-panel buttons |
+| **Images** | ICL image-by-ID · RGB565 VP dumps · JPEG streaming handshake |
+| **Storage** | Persistent strings in the panel's on-chip NOR flash |
+| **GPIO** | Panel buttons → LEDs / relays with PWM brightness |
+| **RTC** | Read/write the panel's hardware clock |
+| **Dependencies** | Only `Arduino.h` — no third-party libraries required |
+| **Portability** | Works on any board with a spare `HardwareSerial` |
 ```
 3. Supported hardware
 ```
