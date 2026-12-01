@@ -93,13 +93,13 @@ DT series (DGUS I)	Full support; some controls use DGUS I layouts
 Boards
 | Board | Spare UARTs | Recommended port |
 |---|---|---|
-| Arduino MEGA 2560 | `Serial1`, `Serial2`, `Serial3` | `Serial1` or `Serial2` |
-| Arduino Due | `Serial1`, `Serial2`, `Serial3` | `Serial1` |
-| Arduino Zero / MKR | `Serial1` (one spare) | `Serial1` |
-| ESP32 | `Serial1`, `Serial2` (custom pins) | `Serial2` (default GPIO 16/17) |
-| ESP8266 | `Serial1` (TX only) | ⚠ see below |
-| STM32 (Blue / Black Pill) | `Serial1`–`Serial6` | `Serial2` or `Serial3` |
-| RP2040 (Pico) | `Serial1`, `Serial2` | `Serial2` (GPIO 8/9) |
+| Arduino MEGA 2560 | Serial1, Serial2, Serial3 | Serial1 or Serial2 |
+| Arduino Due | Serial1, Serial2, Serial3 | Serial1 |
+| Arduino Zero / MKR | Serial1 (one spare) | Serial1 |
+| ESP32 | Serial1, Serial2 (custom pins) | Serial2 (default GPIO 16/17) |
+| ESP8266 | Serial1 (TX only) | ⚠ see below |
+| STM32 (Blue / Black Pill) | Serial1–Serial6 | Serial2 or Serial3 |
+| RP2040 (Pico) | Serial1, Serial2 | Serial2 (GPIO 8/9) |
 
 ⚠ Arduino UNO / Nano / ESP8266 have no fully spare UART — the only
 full-duplex port is shared with USB. They are not recommended for
