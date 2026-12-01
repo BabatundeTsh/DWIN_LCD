@@ -69,15 +69,25 @@ callbacks cooperate with your loop() so the sketch stays responsive.
 ```
 Category	Capability
 Protocol	Commands 0x80, 0x81, 0x82, 0x83, 0x84 (curve channel)
+
 Framing	5A A5 <len> <cmd> <payload…> with optional CRC16-CCITT
+
 I/O	Text, numbers, floats, RGB565 colors, fade transitions
+
 Touch	Callback-based — fires on every auto-uploaded VP write
+
 Curves	Single & multi-channel · static (buffer) & real-time (0x84)
+
 Time base	Runtime-adjustable via on-panel buttons
+
 Images	ICL image-by-ID · RGB565 VP dumps · JPEG streaming handshake
+
 Storage	Persistent strings in the panel's on-chip NOR flash
+
 GPIO	Panel buttons → LEDs / relays with PWM brightness
+
 RTC	Read/write the panel's hardware clock
+
 Dependencies	Only Arduino.h — no third-party libraries required
 Portability	Works on any board with a spare HardwareSerial
 ```
@@ -91,11 +101,17 @@ DT series (DGUS I)	Full support; some controls use DGUS I layouts
 Boards
 Board	Spare UARTs	Recommended port
 Arduino MEGA 2560	Serial1, Serial2, Serial3	Serial1 or Serial2
+
 Arduino Due	Serial1, Serial2, Serial3	Serial1
+
 Arduino Zero / MKR	Serial1 (one spare)	Serial1
+
 ESP32	Serial1, Serial2 (custom pins)	Serial2 (default GPIO 16/17)
+
 ESP8266	Serial1 (TX only)	⚠ see below
+
 STM32 (Blue / Black Pill)	Serial1–Serial6	Serial2 or Serial3
+
 RP2040 (Pico)	Serial1, Serial2	Serial2 (GPIO 8/9)
 
 ⚠ Arduino UNO / Nano / ESP8266 have no fully spare UART — the only
