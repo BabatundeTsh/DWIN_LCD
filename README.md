@@ -65,7 +65,7 @@ dwin.writeVP(0x4000, 512);                      // number / curve
 Every method is non-blocking by default — the RX parser and touch
 callbacks cooperate with your loop() so the sketch stays responsive.
 ```
-2. Features
+## 2. Features
 ```
 | Category | Capability |
 |---|---|
@@ -82,7 +82,7 @@ callbacks cooperate with your loop() so the sketch stays responsive.
 | **Dependencies** | Only `Arduino.h` — no third-party libraries required |
 | **Portability** | Works on any board with a spare `HardwareSerial` |
 ```
-3. Supported hardware
+## 3. Supported hardware
 ```
 Panels
 Family	Notes
@@ -113,8 +113,9 @@ Curves — static redraw	115200 – 921600
 JPEG images · SD video	≥115200, ideally 921600
 MJPEG · camera stream	921600
 Panel and sketch must use the same baud (System Para → Baud in DGUS Tool).
-
-4. Installation
+```
+## 4. Installation
+```
 Arduino IDE — Library Manager
 Sketch → Include Library → Manage Libraries…
 
@@ -139,7 +140,7 @@ text
   Arduino library for DWIN DGUS / T5L HMI displays
 ======================================================
 ```
-5. Wiring
+## 5. Wiring
 ```
 Basic UART
 text
@@ -169,7 +170,7 @@ ESP32 GPIO 16 (RX2) ←──  DWIN TX (UART2)
 ESP32 GPIO 17 (TX2) ──→  DWIN RX (UART2)
 ESP32 GND           ──── DWIN GND
 ```
-6. Quick start
+## 6. Quick start
 ```
 cpp
 #include "DWIN_LCD.h"
@@ -199,7 +200,7 @@ void loop() {
 Important: the library takes a Stream&. You must call
 SerialX.begin(baud) yourself — dwin.begin() only records the baud.
 ```
-7. API reference
+## 7. API reference
 ```
 7.1 Constructor & setup
 cpp
@@ -325,7 +326,7 @@ cpp
 uint16_t c  = DWIN_RGB565(255, 128, 0);       // orange
 uint16_t cr = DWIN_RGB565_RAW(31, 32, 0);     // same, raw 5/6/5
 ```
-8. DWIN_Curve helper
+## 8. DWIN_Curve helper
 ```
 Maintains a rolling window of samples on the Arduino side and
 redraws the whole window to a data VP. Use this for static / buffer
@@ -348,7 +349,7 @@ setAutoRedraw(false)	Only the new point is sent — real-time mode
 The helper also tracks min/max so you can auto-scale the panel's Y-axis
 via curveSetRange().
 ```
-9. Protocol reference
+## 9. Protocol reference
 ```
 9.1 Frame layout
 text
@@ -396,7 +397,7 @@ Word 3 (D1:0) : Length in words (even)
 The operation is complete when the high byte of VP 0x0008 clears
 to 0x00.
 ```
-10. Examples
+## 10. Examples
 ```
 All sketches live in examples/ and share the same structure:
 
@@ -741,7 +742,7 @@ examples/
 
 
 ```
-11. PHP server files
+## 11. PHP server files
  ```
 Place these in /var/www/html/dwin/ on a web server reachable from
 the ESP32 or modem.
@@ -805,7 +806,7 @@ Generate frames from an MP4
 bash
 ffmpeg -i input.mp4 -vf fps=10 -q:v 5 /var/www/html/dwin/frames/f%06d.jpg
 ```
-12. Troubleshooting
+## 12. Troubleshooting
  ```
 Panel doesn't respond at all
 Baud mismatch — confirm panel UART2 baud (System Para) matches DWIN_BAUD.
@@ -872,7 +873,7 @@ writeVP() returns false
 Panel didn't reply "OK" within 200 ms. Try dwin.setWaitForAck(false).
 
 ```
-13. License
+## 13. License
 MIT License
 
 Copyright © 2026 Babatunde Tsh
