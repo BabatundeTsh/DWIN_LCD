@@ -201,7 +201,7 @@ SerialX.begin(baud) yourself — dwin.begin() only records the baud.
 ```
 ## 7. API reference
 ```
-🔵 7.1 Constructor & setup
+🔵 ** 7.1 Constructor & setup **
 cpp
 DWIN_LCD(Stream &serial, long baud = 9600);
 
