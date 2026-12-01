@@ -66,7 +66,7 @@ Every method is non-blocking by default — the RX parser and touch
 callbacks cooperate with your loop() so the sketch stays responsive.
 ```
 2. Features
-3. ```
+```
 Category	Capability
 Protocol	Commands 0x80, 0x81, 0x82, 0x83, 0x84 (curve channel)
 Framing	5A A5 <len> <cmd> <payload…> with optional CRC16-CCITT
@@ -81,7 +81,7 @@ RTC	Read/write the panel's hardware clock
 Dependencies	Only Arduino.h — no third-party libraries required
 Portability	Works on any board with a spare HardwareSerial
 ```
-4. Supported hardware
+3. Supported hardware
 ```
 Panels
 Family	Notes
@@ -97,6 +97,7 @@ ESP32	Serial1, Serial2 (custom pins)	Serial2 (default GPIO 16/17)
 ESP8266	Serial1 (TX only)	⚠ see below
 STM32 (Blue / Black Pill)	Serial1–Serial6	Serial2 or Serial3
 RP2040 (Pico)	Serial1, Serial2	Serial2 (GPIO 8/9)
+
 ⚠ Arduino UNO / Nano / ESP8266 have no fully spare UART — the only
 full-duplex port is shared with USB. They are not recommended for
 this library. Use MEGA, ESP32, STM32, or RP2040.
@@ -136,7 +137,7 @@ text
 ======================================================
 ```
 5. Wiring
-6. ```
+```
 Basic UART
 text
 DWIN panel            Arduino
@@ -287,6 +288,7 @@ void plotRealTime(uint8_t channel, uint16_t value) {
   };
   dwin.sendFrame(0x84, payload, 3);
 }
+
 ⚠ 0x84 ≠ 0x82.
 0x84 plots on a channel (0–7).
 0x82 writes a word to a VP.
@@ -426,6 +428,7 @@ void onTouch(uint16_t vp, uint16_t value) {
   Serial.print("Touch 0x"); Serial.print(vp, HEX);
   Serial.print(" = "); Serial.println(value);
 }
+
 SwitchPage
 Cycles through pages 0,1,2,3 every three seconds.
 
@@ -798,7 +801,9 @@ http_response_code(400); echo "Bad request";
 Generate frames from an MP4
 bash
 ffmpeg -i input.mp4 -vf fps=10 -q:v 5 /var/www/html/dwin/frames/f%06d.jpg
+```
 12. Troubleshooting
+ ```
 Panel doesn't respond at all
 Baud mismatch — confirm panel UART2 baud (System Para) matches DWIN_BAUD.
 
@@ -869,7 +874,7 @@ Board hangs silently after upload
 Author string was changed — the library's CRC guard has fired.
 Restore DWIN_LCD_AUTHOR to "Babatunde Tunasha" (see §11).
 ```
-12. License
+13. License
 MIT License
 
 Copyright © 2026 Babatunde Tsh
