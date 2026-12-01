@@ -42,10 +42,9 @@ NOR-flash storage, GPIO control, and JPEG/RGB565 image streaming — plus
 8. [DWIN_Curve helper](#8-dwin_curve-helper)
 9. [Protocol reference](#9-protocol-reference)
 10. [Examples](#10-examples)
-11. [Author protection](#11-author-protection)
-12. [PHP server files](#12-php-server-files)
-13. [Troubleshooting](#13-troubleshooting)
-14. [License](#14-license)
+11. [PHP server files](#11-php-server-files)
+12. [Troubleshooting](#12-troubleshooting)
+13. [License](#13-license)
 
 ---
 
@@ -723,43 +722,10 @@ examples/
 ├── MultiCurveMixed/
 └── MultiCurveDashboard/
 
-11. Author protection
-Starting with v1.0.2, the library performs a runtime integrity check
-on its own author string.
 
-In DWIN_LCD.h:
+```
 
-cpp
-#define DWIN_LCD_AUTHOR            "Babatunde Tunasha"
-#define DWIN_AUTHOR_EXPECTED_CRC   0x21A5
-#define DWIN_AUTHOR_EXPECTED_LEN   17
-In DWIN_LCD.cpp — at the top of the constructor:
-
-cpp
-if (crc16((const uint8_t *)DWIN_LCD_AUTHOR, DWIN_AUTHOR_EXPECTED_LEN)
-        != DWIN_AUTHOR_EXPECTED_CRC) {
-    for (;;) { delay(1000); }   // library refuses to work
-}
-
-What this means in practice
-Scenario	Outcome
-Unmodified library	CRC = 0x21A5 ✓ — normal operation
-DWIN_LCD_AUTHOR changed	CRC ≠ 0x21A5 — board hangs in the constructor before setup() runs
-Both DWIN_LCD_AUTHOR and DWIN_AUTHOR_EXPECTED_CRC changed	Build passes — the guard is bypassed (source is visible)
-The check costs one 17-byte CRC at startup — zero runtime overhead
-after the constructor.
-
-Verify the CRC manually
-cpp
-uint16_t actual = dwin.crc16((const uint8_t*)DWIN_LCD_AUTHOR, 17);
-Serial.printf("Author CRC: 0x%04X (expected 0x21A5)\n", actual);
-(crc16 is private in the current build — if you need to call it
-from a sketch, add friend class YourSketchClass; or make it public.)
-
-The value 0x21A5 was computed with the same CRC-16/CCITT-FALSE routine
-(poly 0x1021, init 0xFFFF) used by the protocol layer.
-
-12. PHP server files
+11. PHP server files
 Place these in /var/www/html/dwin/ on a web server reachable from
 the ESP32 or modem.
 
@@ -821,7 +787,7 @@ http_response_code(400); echo "Bad request";
 Generate frames from an MP4
 bash
 ffmpeg -i input.mp4 -vf fps=10 -q:v 5 /var/www/html/dwin/frames/f%06d.jpg
-13. Troubleshooting
+12. Troubleshooting
 Panel doesn't respond at all
 Baud mismatch — confirm panel UART2 baud (System Para) matches DWIN_BAUD.
 
@@ -892,7 +858,7 @@ Board hangs silently after upload
 Author string was changed — the library's CRC guard has fired.
 Restore DWIN_LCD_AUTHOR to "Babatunde Tunasha" (see §11).
 ```
-14. License
+13. License
 MIT License
 
 Copyright © 2026 Babatunde Tsh
