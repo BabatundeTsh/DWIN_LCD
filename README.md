@@ -871,11 +871,6 @@ LED wired without a series resistor.
 writeVP() returns false
 Panel didn't reply "OK" within 200 ms. Try dwin.setWaitForAck(false).
 
-CRC mismatch — if setCRC(true) is on, panel must also have CRC enabled.
-
-Board hangs silently after upload
-Author string was changed — the library's CRC guard has fired.
-Restore DWIN_LCD_AUTHOR to "Babatunde Tunasha" (see §11).
 ```
 13. License
 MIT License
