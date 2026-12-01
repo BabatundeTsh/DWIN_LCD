@@ -64,8 +64,9 @@ dwin.setTextColor(0x3000, DWIN_GREEN);          // color
 dwin.writeVP(0x4000, 512);                      // number / curve
 Every method is non-blocking by default — the RX parser and touch
 callbacks cooperate with your loop() so the sketch stays responsive.
-
+```
 2. Features
+3. ```
 Category	Capability
 Protocol	Commands 0x80, 0x81, 0x82, 0x83, 0x84 (curve channel)
 Framing	5A A5 <len> <cmd> <payload…> with optional CRC16-CCITT
@@ -79,8 +80,9 @@ GPIO	Panel buttons → LEDs / relays with PWM brightness
 RTC	Read/write the panel's hardware clock
 Dependencies	Only Arduino.h — no third-party libraries required
 Portability	Works on any board with a spare HardwareSerial
-
-3. Supported hardware
+```
+4. Supported hardware
+```
 Panels
 Family	Notes
 T5L (DGUS II)	Full support — recommended
@@ -132,7 +134,9 @@ text
   DWIN_LCD  v1.0.2  by Babatunde Tunasha
   Arduino library for DWIN DGUS / T5L HMI displays
 ======================================================
+```
 5. Wiring
+6. ```
 Basic UART
 text
 DWIN panel            Arduino
@@ -160,8 +164,9 @@ text
 ESP32 GPIO 16 (RX2) ←──  DWIN TX (UART2)
 ESP32 GPIO 17 (TX2) ──→  DWIN RX (UART2)
 ESP32 GND           ──── DWIN GND
-
+```
 6. Quick start
+```
 cpp
 #include "DWIN_LCD.h"
 
@@ -189,8 +194,9 @@ void loop() {
 }
 Important: the library takes a Stream&. You must call
 SerialX.begin(baud) yourself — dwin.begin() only records the baud.
-
+```
 7. API reference
+```
 7.1 Constructor & setup
 cpp
 DWIN_LCD(Stream &serial, long baud = 9600);
@@ -313,7 +319,9 @@ Convert 8-bit RGB on the fly:
 cpp
 uint16_t c  = DWIN_RGB565(255, 128, 0);       // orange
 uint16_t cr = DWIN_RGB565_RAW(31, 32, 0);     // same, raw 5/6/5
+```
 8. DWIN_Curve helper
+```
 Maintains a rolling window of samples on the Arduino side and
 redraws the whole window to a data VP. Use this for static / buffer
 curves.
@@ -334,8 +342,9 @@ setAutoRedraw(true)	Full window redrawn on every push() — buffer mode
 setAutoRedraw(false)	Only the new point is sent — real-time mode
 The helper also tracks min/max so you can auto-scale the panel's Y-axis
 via curveSetRange().
-
+```
 9. Protocol reference
+```
 9.1 Frame layout
 text
 ┌────┬────┬──────┬─────┬────────────┬───────┐
@@ -381,8 +390,9 @@ Word 2 (D3:2) : Variable-space address (even)
 Word 3 (D1:0) : Length in words (even)
 The operation is complete when the high byte of VP 0x0008 clears
 to 0x00.
-
+```
 10. Examples
+```
 All sketches live in examples/ and share the same structure:
 
 A CONFIGURATION block at the top holds every tunable constant (VPs,
@@ -723,9 +733,10 @@ examples/
 └── MultiCurveDashboard/
 
 
-```
 
+```
 11. PHP server files
+ ```
 Place these in /var/www/html/dwin/ on a web server reachable from
 the ESP32 or modem.
 
@@ -858,7 +869,7 @@ Board hangs silently after upload
 Author string was changed — the library's CRC guard has fired.
 Restore DWIN_LCD_AUTHOR to "Babatunde Tunasha" (see §11).
 ```
-13. License
+12. License
 MIT License
 
 Copyright © 2026 Babatunde Tsh
