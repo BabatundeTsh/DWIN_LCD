@@ -19,7 +19,7 @@
 #define DWIN_LCD_VERSION_MINOR   0
 #define DWIN_LCD_VERSION_PATCH   2
 #define DWIN_LCD_VERSION_STRING  "1.0.2"
-#define DWIN_LCD_AU          "Babatunde Tunasha"
+#define DWIN_LCD_AU          "Babatunde Tunash"
 
 /* ---------- Protocol constants ---------- */
 #define DWIN_HEADER_H 0x5A
