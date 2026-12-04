@@ -69,8 +69,8 @@ callbacks cooperate with your loop() so the sketch stays responsive.
 ```
 | Category | Capability |
 |---|---|
-| **Protocol** | Commands `0x80`, `0x81`, `0x82`, `0x83`, `0x84` (curve channel) |
-| **Framing** | `5A A5 <len> <cmd> <payload…>` with optional CRC16-CCITT |
+| **Protocol** | Commands 0x80, 0x81, 0x82, 0x83, 0x84 (curve channel) |
+| **Framing** | `5A A5 <len> <cmd> <payload…> with optional CRC16-CCITT |
 | **I/O** | Text, numbers, floats, RGB565 colors, fade transitions |
 | **Touch** | Callback-based — fires on every auto-uploaded VP write |
 | **Curves** | Single & multi-channel · static (buffer) & real-time (`0x84`) |
