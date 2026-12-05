@@ -15,6 +15,16 @@
 
 **A complete Arduino library for DWIN DGUS / T5L HMI displays.**
 
+## Author
+
+**Babatunde Tsh**
+
+- 📧 Email: Babatunadg@gmail.com
+- 🔗 GitHub: [BabatundeTsh](https://github.com/BabatundeTsh)
+- 📦 Repository: [HydrostaticLevel](https://github.com/BabatundeTsh/DWIN_LCD)
+
+---
+
 `DWIN_LCD` implements the full native DWIN serial protocol with a clean,
 non-blocking API. It provides text, colors, curves, touch events, RTC,
 NOR-flash storage, GPIO control, and JPEG/RGB565 image streaming — plus
