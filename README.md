@@ -27,24 +27,7 @@
 
 ---
 
- 
 <div align="center">
-
-
-
-
-
-# DWIN_LCD
-
-**Arduino Library for DWIN DGUS / T5L HMI Displays**
-
-[![Version](https://img.shields.io/badge/version-1.0.2-blue.svg)](https://github.com/BabatundeTsh/DWIN_LCD)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Author](https://img.shields.io/badge/author-Babatunde%20Tsh-purple.svg)](https://github.com/BabatundeTsh)
-[![Arduino](https://img.shields.io/badge/Arduino-MEGA%20%7C%20ESP32%20%7C%20STM32%20%7C%20RP2040-teal.svg)](https://www.arduino.cc)
-[![Examples](https://img.shields.io/badge/examples-27-brightgreen.svg)](#10-examples)
-
-</div>
 
 `DWIN_LCD` is a complete Arduino library for DWIN DGUS / T5L HMI displays. It implements the native DWIN serial protocol through a clean, non-blocking API.
 
