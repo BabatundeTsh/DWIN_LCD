@@ -27,8 +27,6 @@
 
 ---
 
-<div align="center">
-
 `DWIN_LCD` is a complete Arduino library for DWIN DGUS / T5L HMI displays. It implements the native DWIN serial protocol through a clean, non-blocking API.
 
 The library provides text and color control, curves, touch events, RTC access, NOR-flash storage, GPIO control, and JPEG/RGB565 image streaming.
