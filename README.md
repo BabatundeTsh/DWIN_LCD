@@ -21,7 +21,7 @@
 
 - 📧 Email: Babatunadg@gmail.com
 - 🔗 GitHub: [BabatundeTsh](https://github.com/BabatundeTsh)
-- 📦 Repository: [HydrostaticLevel](https://github.com/BabatundeTsh/DWIN_LCD)
+- 📦 Repository: [DWIN_LCD](https://github.com/BabatundeTsh/DWIN_LCD)
 
 ---
 
