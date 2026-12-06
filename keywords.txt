@@ -1,18 +1,133 @@
 #######################################
-# Datatypes
-#######################################
-PressureSensor         KEYWORD1
-
-
-#######################################
-# Functions
-#######################################
-begin                  KEYWORD2
-readVolt               KEYWORD2
-readCurr               KEYWORD2
-setParam               KEYWORD2
-readPressure           KEYWORD2
-
-
+# DWIN_LCD — Syntax coloring for Arduino IDE
+# v1.0.2 · Babatunde Tunasha · MIT License
+#
+# Format:  <keyword>    <KEYWORD1|KEYWORD2|LITERAL1|LITERAL2>
+# TAB between columns — spaces will not work.
 #######################################
 
+#######################################
+# Data types / classes       KEYWORD1
+#######################################
+DWIN_LCD	KEYWORD1
+DWIN_Curve	KEYWORD1
+DWINTouchCallback	KEYWORD1
+
+#######################################
+# Methods & functions        KEYWORD2
+#######################################
+
+# --- DWIN_LCD: setup -----------------------------------
+begin	KEYWORD2
+setCRC	KEYWORD2
+setWaitForAck	KEYWORD2
+flushInput	KEYWORD2
+version	KEYWORD2
+author	KEYWORD2
+
+# --- DWIN_LCD: touch -----------------------------------
+attachTouchCallback	KEYWORD2
+process	KEYWORD2
+loop	KEYWORD2
+
+# --- DWIN_LCD: registers -------------------------------
+writeRegister	KEYWORD2
+readRegister	KEYWORD2
+
+# --- DWIN_LCD: VP access -------------------------------
+writeVP	KEYWORD2
+readVP	KEYWORD2
+
+# --- DWIN_LCD: high-level helpers ----------------------
+setBacklight	KEYWORD2
+setPage	KEYWORD2
+writeString	KEYWORD2
+writeNumber	KEYWORD2
+writeFloat	KEYWORD2
+
+# --- DWIN_LCD: text colors -----------------------------
+setTextColor	KEYWORD2
+setTextColorRGB	KEYWORD2
+setTextColor565	KEYWORD2
+writeStringColored	KEYWORD2
+fadeTextColor	KEYWORD2
+
+# --- DWIN_LCD: curves ----------------------------------
+curveAddPoint	KEYWORD2
+curveAddPoint8	KEYWORD2
+curveAddPoints	KEYWORD2
+curveAddPoints8	KEYWORD2
+curveClear	KEYWORD2
+curveSetRange	KEYWORD2
+
+# --- DWIN_LCD: low-level (advanced) --------------------
+sendFrame	KEYWORD2
+waitForAck	KEYWORD2
+crc16	KEYWORD2
+
+# --- DWIN_Curve: lifecycle -----------------------------
+begin	KEYWORD2
+push	KEYWORD2
+redraw	KEYWORD2
+clear	KEYWORD2
+
+# --- DWIN_Curve: configuration -------------------------
+setAutoRedraw	KEYWORD2
+
+# --- DWIN_Curve: accessors -----------------------------
+count	KEYWORD2
+point	KEYWORD2
+minValue	KEYWORD2
+maxValue	KEYWORD2
+recomputeStats	KEYWORD2
+
+# --- Macros (function-like) ----------------------------
+DWIN_RGB565	KEYWORD2
+DWIN_RGB565_RAW	KEYWORD2
+
+#######################################
+# Color constants            LITERAL1
+#######################################
+DWIN_BLACK	LITERAL1
+DWIN_WHITE	LITERAL1
+DWIN_RED	LITERAL1
+DWIN_GREEN	LITERAL1
+DWIN_BLUE	LITERAL1
+DWIN_YELLOW	LITERAL1
+DWIN_CYAN	LITERAL1
+DWIN_MAGENTA	LITERAL1
+DWIN_ORANGE	LITERAL1
+DWIN_GRAY	LITERAL1
+DWIN_LIGHTGRAY	LITERAL1
+DWIN_DARKGRAY	LITERAL1
+DWIN_BROWN	LITERAL1
+DWIN_PINK	LITERAL1
+DWIN_PURPLE	LITERAL1
+DWIN_LIME	LITERAL1
+DWIN_NAVY	LITERAL1
+DWIN_TEAL	LITERAL1
+DWIN_GOLD	LITERAL1
+DWIN_SILVER	LITERAL1
+
+#######################################
+# Protocol constants         LITERAL1
+#######################################
+DWIN_HEADER_H	LITERAL1
+DWIN_HEADER_L	LITERAL1
+DWIN_CMD_WRITE_REG	LITERAL1
+DWIN_CMD_READ_REG	LITERAL1
+DWIN_CMD_WRITE_VP	LITERAL1
+DWIN_CMD_READ_VP	LITERAL1
+DWIN_ACK_OK	LITERAL1
+DWIN_ACK_ERR	LITERAL1
+
+#######################################
+# Version / author info      LITERAL1
+#######################################
+DWIN_LCD_VERSION_MAJOR	LITERAL1
+DWIN_LCD_VERSION_MINOR	LITERAL1
+DWIN_LCD_VERSION_PATCH	LITERAL1
+DWIN_LCD_VERSION_STRING	LITERAL1
+DWIN_LCD_AUTHOR	LITERAL1
+DWIN_AUTHOR_EXPECTED_CRC	LITERAL1
+DWIN_AUTHOR_EXPECTED_LEN	LITERAL1
