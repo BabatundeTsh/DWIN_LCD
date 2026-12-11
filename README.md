@@ -764,8 +764,8 @@ Displays two static and two real-time curves side-by-side.
 
 Panel configuration:
 
-- Curves 1–2: Buffer mode, VPs `0x4000` / `0x4100`.
-- Curves 3–4: Real-time mode, channels 0 / 1.
+- Curves 1-2: Buffer mode, VPs `0x4000` / `0x4100`.
+- Curves 3-4: Real-time mode, channels 0 / 1.
 
 Learn: Choosing the appropriate plotting mode for each channel.
 
@@ -934,7 +934,7 @@ header('Cache-Control: no-cache');
 readfile($file);
 ```
 
-### 11.2 mjpeg.php — Multipart MJPEG Stream
+### 11.2 mjpeg.php - Multipart MJPEG Stream
 
 ```php
 <?php
