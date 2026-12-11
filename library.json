@@ -1,0 +1,46 @@
+
+{
+  "name": "DWIN_LCD",
+  "version": "1.0.2",
+  "description": "Arduino library for DWIN DGUS/T5L HMI displays with touch callbacks, text/color, and multi-curve plotting.",
+  "keywords": [
+    "arduino",
+    "DWIN",
+    "DGUS",
+    "T5L",
+    "HMI",
+    "display",
+    "touch",
+    "graphics",
+    "curves",
+    "HardwareSerial",
+    "SoftwareSerial"
+  ],
+  "authors": [
+    {
+      "name": "Babatunde Tsh",
+      "email": "Babatunadg@gmail.com",
+      "maintainer": true
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BabatundeTsh/DWIN_LCD.git"
+  },
+  "homepage": "https://github.com/BabatundeTsh/DWIN_LCD",
+  "frameworks": [
+    "arduino"
+  ],
+  "platforms": "*",
+  "headers": [
+    "DWIN_LCD.h"
+  ],
+  "dependencies": [
+    {
+      "name": "TinyGSM"
+    },
+    {
+      "name": "ArduinoHttpClient"
+    }
+  ]
+}
