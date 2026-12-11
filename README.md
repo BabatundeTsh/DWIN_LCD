@@ -102,7 +102,7 @@ The library uses a non-blocking receive parser and touch callbacks, allowing you
 
 | Panel Family | Support |
 |---|---|
-| T5L (DGUS II) | Full support — recommended |
+| T5L (DGUS II) | Full support - recommended |
 | DMG series | Full support |
 | DT series (DGUS I) | Full support; some controls use DGUS I layouts |
 
